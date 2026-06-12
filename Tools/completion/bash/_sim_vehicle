@@ -114,6 +114,13 @@ _sim_vehicle() {
     COMPREPLY=($(compgen -W "${opts}" -- ${cur}))
     return 0
     ;;
+  -L | --location)
+    # get the calling program, remove anything after the space == all commands arguments
+    local caller; caller=$(echo $@ | sed 's/ .*//g');
+    opts=$($caller --list-locations)
+    COMPREPLY=($(compgen -W "${opts}" -- ${cur}))
+    return 0
+    ;;
   -f | --frame)
     # get the calling program, remove anything after the space == all commands arguments
     local caller; caller=$(echo $@ | sed 's/ .*//g');

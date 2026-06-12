@@ -46,7 +46,7 @@ _sim_vehicle() {
     '(-B --breakpoint=)'{-B,--breakpoint=}'[add a breakpoint at given location in debugger]:LOCATION:' \
     '--disable-breakpoints[disable all breakpoints before starting]' \
     '(-M --mavlink-gimbal)'{-M,--mavlink-gimbal}'[enable MAVLink gimbal]' \
-    '(-L --location=)'{-L,--location=}'[use start location from Tools/autotest/locations.txt]:LOCATION:' \
+    '(-L --location=)'{-L,--location=}'[use start location from Tools/autotest/locations.txt]:location:_sim_vehicle_locations' \
     '(-l --custom-location=)'{-l,--custom-location=}'[set custom start location (lat,lon,alt,heading)]:LOCATION:' \
     '(-S --speedup=)'{-S,--speedup=}'[set simulation speedup (1 for wall clock time)]:SPEEDUP:' \
     '(-t --tracker-location=)'{-t,--tracker-location=}'[set antenna tracker start location]:TRACKER_LOCATION:' \
@@ -109,6 +109,12 @@ _get_vehicle_type() {
 _sim_vehicle_vehicles() {
   _get_vehicle_type
   _describe -t vehicles 'vehicle' vehicles "$@" && ret=0
+}
+
+(( $+functions[_sim_vehicle_locations] )) ||
+_sim_vehicle_locations() {
+  local locations; locations=( $($caller --list-locations) )
+  _describe -t locations 'location' locations "$@" && ret=0
 }
 
 (( $+functions[_vehicle_frames] )) ||
