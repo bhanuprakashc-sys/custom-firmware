@@ -98,49 +98,47 @@ _sim_vehicle() {
   opts+=" -f --frame"
 
   # Prevent word reuse TODO: add -vvv case
-  lim=$((COMP_CWORD - 1))
-  for i in $(seq 0 $lim); do
+  for ((i = 0; i < COMP_CWORD; i++)); do
     if [[ $opts == *"${COMP_WORDS[i]}"* ]]; then
       opts=${opts//${COMP_WORDS[i]}/}
       opts=${opts//--${COMP_WORDS[i]}/}
     fi
   done
 
+  # the calling program is the first argument of the completion function
+  local caller="$1"
+
   case $prev in
   -v | --vehicle)
-    # get the calling program, remove anything after the space == all commands arguments
-    local caller; caller=$(echo $@ | sed 's/ .*//g');
     opts=$($caller --list-vehicle)
-    COMPREPLY=($(compgen -W "${opts}" -- ${cur}))
+    mapfile -t COMPREPLY < <(compgen -W "${opts}" -- "${cur}")
     return 0
     ;;
   -L | --location)
-    # get the calling program, remove anything after the space == all commands arguments
-    local caller; caller=$(echo $@ | sed 's/ .*//g');
     opts=$($caller --list-locations)
-    COMPREPLY=($(compgen -W "${opts}" -- ${cur}))
+    mapfile -t COMPREPLY < <(compgen -W "${opts}" -- "${cur}")
     return 0
     ;;
   -f | --frame)
-    # get the calling program, remove anything after the space == all commands arguments
-    local caller; caller=$(echo $@ | sed 's/ .*//g');
-    local supported_vehicle_list=$($caller --list-vehicle)
-    local frames;
+    local supported_vehicle_list
+    supported_vehicle_list=$($caller --list-vehicle)
+    local frames
     for v in $supported_vehicle_list
     do
-      if [[ ${COMP_WORDS[@]} == *"$v"* ]]
+      if [[ ${COMP_WORDS[*]} == *"$v"* ]]
       then
           frames=$($caller --list-frame "$v")
           break
       fi
     done
-    COMPREPLY=($(compgen -W "${frames}" -- ${cur}))
+    mapfile -t COMPREPLY < <(compgen -W "${frames}" -- "${cur}")
     return 0
-    
     ;;
   esac
 
-  COMPREPLY=( $(compgen -W '$(_parse_help "$1")' -- "$cur") $(compgen -W "${opts}" -- ${cur}) )
+  # shellcheck disable=SC2016 # compgen -W expands the command substitution itself
+  mapfile -t COMPREPLY < <(compgen -W '$(_parse_help "$1")' -- "$cur")
+  mapfile -t -O "${#COMPREPLY[@]}" COMPREPLY < <(compgen -W "${opts}" -- "${cur}")
   [[ ${COMPREPLY-} == *= ]] && compopt -o nospace
 }
 
