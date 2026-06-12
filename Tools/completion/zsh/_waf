@@ -101,31 +101,21 @@ _waf_targets() {
   _describe -t targets 'targets' _waf_comp_targets "$@" && ret=0
 }
 
-# TODO generate with regex from waf help
 (( $+functions[_waf_cmds] )) ||
 _waf_cmds() {
-  local commands; commands=(
-    'AP_Periph:builds AP_Periph programs' \
-    'copter:builds copter programs' \
-    'heli:builds heli programs' \
-    'plane:builds plane programs' \
-    'rover:builds rover programs' \
-    'sub:builds sub programs' \
-    'antennatracker:builds antennatracker programs' \
-    'tools:builds all programs of tools group' \
-    'examples:builds all programs of examples group' \
-    'bootloader:builds bootloader programs' \
-    'iofirmware:builds iofirmware programs' \
-    'list:lists the targets to execute' \
-    'all:builds all programs of all group' \
-    'build:executes the build' \
-    'configure:configures the project' \
-    'clean:cleans the project' \
-    'distclean:removes build folders and data' \
-    'submodule_force_clean:removes all submodules, then checkouts all current submodules and synchronizes them' \
-    'submodulesync:checkouts all current submodules and synchronizes them'
-  )
-  _describe -t commands 'command' commands "$@" && ret=0
+  # Generate the command list from waf help, cached like the targets list
+  if ( [[ ${+_waf_comp_commands} -eq 0 ]] || _cache_invalid WAF_COMMANDS ) &&
+      ! _retrieve_cache WAF_COMMANDS;
+  then
+    # extract "name : description" lines from the Main commands section, drop the leaked 'conf' decorator doc
+    _waf_comp_commands=( ${(f)"$(./waf --help 2>/dev/null | sed -n '/^Main commands/,/^Options:/p' | sed -n 's/^  \([a-zA-Z_][a-zA-Z0-9_-]*\) *: \(.*\)/\1:\2/p' | sed '/^conf:/d')"} )
+    _waf_comp_commands+=(
+      'submodule_force_clean:removes all submodules, then checkouts all current submodules and synchronizes them'
+      'submodulesync:checkouts all current submodules and synchronizes them'
+    )
+    _store_cache WAF_COMMANDS _waf_comp_commands
+  fi
+  _describe -t commands 'command' _waf_comp_commands "$@" && ret=0
 }
 
 _waf "$@"
