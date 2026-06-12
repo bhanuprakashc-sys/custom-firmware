@@ -31,7 +31,10 @@ _ap_bin() {
     '--serial7[set device string for SERIAL7]:DEVICE:' \
     '--serial8[set device string for SERIAL8]:DEVICE:' \
     '--serial9[set device string for SERIAL9]:DEVICE:' \
-    '--rtscts[enable rtscts on serial ports (default false)]' \
+    '(-S --synthetic-clock)'{-S,--synthetic-clock}'[set synthetic clock mode]' \
+    '--start-time[set simulation start time in UNIX timestamp]:TIMESTR:' \
+    '--sysid[set MAV_SYSID]:ID:' \
+    '--slave[set the number of JSON slaves]:number:' \
     '--base-port[set port num for base port(default 5670) must be before -I option]:PORT:' \
     '--rc-in-port[set port num for rc in]:PORT:' \
     '--sim-address[set address string for simulator]:STRING:' \

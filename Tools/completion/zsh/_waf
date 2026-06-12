@@ -40,13 +40,13 @@ _waf() {
           '--static[Force a static build]' \
           '--Werror[configure with -Werror]' \
           '--disable-Werror[disable -Werror]' \
-          '--enable-scripting[enable Lua scripting]' \
-          '--disable-scripting[disable Lua scripting]' \
+          '--enable-scripting[enable onboard scripting engine]' \
+          '--disable-scripting[disable onboard scripting engine]' \
           '--scripting-checks[enable runtime scripting checks]' \
           '--scripting-docs[generate scripting documentation]' \
           '--enable-dronecan-tests[enable dronecan tests]' \
           '--enable-networking-tests[enable networking tests]' \
-          '--disable-networking[disable networking APIs]' \
+          '--disable-networking[disable the networking API code]' \
           '--num-aux-imus=[number of auxiliary IMUs to simulate]:int:' \
           '--ekf-single[force single precision EKF]' \
           '--ekf-double[use double precision in EKF]' \

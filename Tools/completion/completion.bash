@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 
+# shellcheck source-path=SCRIPTDIR
 _AP_COMPLETION_DIR=$(builtin cd "$(dirname "${BASH_SOURCE[0]}")" > /dev/null && pwd)
 # shellcheck source=bash/_waf
 source "$_AP_COMPLETION_DIR/bash/_waf"
