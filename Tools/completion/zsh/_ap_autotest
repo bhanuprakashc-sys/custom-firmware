@@ -51,7 +51,7 @@ _ap_autotest() {
     test)
       tasks=( $($caller --list-subtests-for-vehicle $vehicle) )
       suf=( -qS '.' )
-      _wanted "vehiclfdsfses" expl "vehifdsfcle" compadd $tasks && return 0
+      _wanted "subtests" expl "subtest" compadd $tasks && return 0
       ;;
     esac
   else

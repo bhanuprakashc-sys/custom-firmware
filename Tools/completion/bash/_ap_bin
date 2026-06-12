@@ -30,6 +30,8 @@ _ap_bin()
 
 
 complete -F _ap_bin arducopter
+complete -F _ap_bin arducopter-heli
 complete -F _ap_bin arduplane
+complete -F _ap_bin ardurover
 complete -F _ap_bin ardusub
-complete -F _ap_bin arducopter
+complete -F _ap_bin antennatracker

@@ -12,7 +12,7 @@ _ap_autotest() {
   local caller
   caller=$(echo $@ | sed 's/ .*//g')
   opts=$($caller --list | sed -n -e '/^build/p' -e '/^test/p' -e '/^run/p')
-  tests=$($caller --list-vehicles-test | sed -n '/Copter/p')
+  tests=$($caller --list-vehicles-test)
   opts+=$(compgen -W "${tests}" -P "test.")
 
   # Prevent word reuse
@@ -27,7 +27,7 @@ _ap_autotest() {
   case $cur in
     test.*.*)
       local supported_vehicle_list
-      supported_vehicle_list=$($caller --list-vehicles | sed -n '/Copter/p')
+      supported_vehicle_list=$($caller --list-vehicles)
       local vehicle
       # get the part before the last dot
       lcur=${cur%.*}
