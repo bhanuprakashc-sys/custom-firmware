@@ -95,6 +95,8 @@ private:
     uint16_t _irlock_port;
 
     bool _use_fg_view;
+
+    bool _use_dds_sim_time = false;
     
     const char *_fg_address;
 
