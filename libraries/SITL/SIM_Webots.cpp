@@ -442,6 +442,9 @@ void Webots::output (const struct sitl_input &input)
 void Webots::update(const struct sitl_input &input)
 {   
     static bool first = true;
+    battery_voltage = sitl->batt_voltage;
+    battery_current = 0.0f;
+
     if (!connect_sockets()) {
         return;
     }
