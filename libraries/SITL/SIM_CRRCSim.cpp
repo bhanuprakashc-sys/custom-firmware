@@ -141,6 +141,10 @@ void CRRCSim::recv_fdm(const struct sitl_input &input)
         adjust_frame_time(1.0/deltat);
     }
     last_timestamp = pkt.timestamp;
+
+    // For now, just hard-code the battery info that would come in.
+    battery_voltage = sitl->batt_voltage;
+    battery_current = 0.0f;
 }
 
 /*
