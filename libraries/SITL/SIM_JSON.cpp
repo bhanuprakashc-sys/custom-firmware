@@ -491,9 +491,13 @@ void JSON::recv_fdm(const struct sitl_input &input)
     // update battery state
     if ((received_bitmask & BAT_VOLT) != 0) {
         battery_voltage = state.bat_volt; 
+    } else {
+        battery_voltage = sitl->batt_voltage;
     }
     if ((received_bitmask & BAT_AMP) != 0) {
         battery_current = state.bat_amp; 
+    } else {
+        battery_current = 0.0f;
     }
 
     double deltat;
@@ -593,6 +597,10 @@ void JSON::update(const struct sitl_input &input)
 {
     // send to JSON model
     output_servos(input);
+
+    // (default values in case JSON does not provide info to overwrite these)
+    battery_voltage = sitl->batt_voltage;
+    battery_current = 0.0f;
 
     // receive from JSON model
     recv_fdm(input);
