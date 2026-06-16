@@ -733,6 +733,27 @@ def find_geocoder_location(locname):
     return [lat, lon, alt, 0.0]
 
 
+def list_locations():
+    """Return the location names from the user and autotest locations.txt"""
+    locations_userpath = os.environ.get('ARDUPILOT_LOCATIONS',
+                                        get_user_locations_path())
+    locations_filepath = os.path.join(autotest_dir, "locations.txt")
+    comment_regex = re.compile(r"\s*#.*")
+    names = []
+    for path in [locations_userpath, locations_filepath]:
+        if not os.path.isfile(path):
+            continue
+        with open(path, 'r') as fd:
+            for line in fd:
+                line = re.sub(comment_regex, "", line)
+                line = line.rstrip("\n")
+                if len(line) == 0:
+                    continue
+                (name, loc) = line.split("=")
+                names.append(name)
+    return names
+
+
 def find_location_by_name(locname):
     """Search locations.txt for locname, return GPS coords"""
     locations_userpath = os.environ.get('ARDUPILOT_LOCATIONS',
@@ -1636,6 +1657,9 @@ group_completion.add_option("", "--list-frame",
                             type='string',
                             default=None,
                             help="List the vehicle frames")
+group_completion.add_option("", "--list-locations",
+                            action='store_true',
+                            help="List the locations")
 parser.add_option_group(group_completion)
 
 cmd_opts, cmd_args = parser.parse_args()
@@ -1676,6 +1700,9 @@ if cmd_opts.list_frame:
     frame_options = sorted(vinfo.options[cmd_opts.list_frame]["frames"].keys())
     frame_options_string = ' '.join(frame_options)
     print(frame_options_string)
+    sys.exit(1)
+if cmd_opts.list_locations:
+    print(' '.join(list_locations()))
     sys.exit(1)
 
 # clean up processes at exit:
