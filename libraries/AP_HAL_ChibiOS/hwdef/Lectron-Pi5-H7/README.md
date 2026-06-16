@@ -1,5 +1,7 @@
 # Lectron Pi5 Autopilot Flight Controller
 
+![Lectron Pi5 Autopilot Flight Controller](lectron_pi5_autopilot.png)
+
 The Lectron is a flight controller produced by [Lectron](https://lectrontech.com/).
 
 The [Raspberry CM5 Board](https://lectronuser.github.io/Lectron-Doc-Center/md/raspberry/) is designed as an integrated flight control and computing platform for autonomous systems and advanced embedded applications. The hardware architecture consolidates real-time flight control and high-level computing into a single unified board.
@@ -19,7 +21,6 @@ This approach simplifies system integration, reduces cabling complexity, and imp
   - Bosch BMM350 Magnetometer
 - Power
   - **Input Voltage:** 12V – 25V (3S-6S LiPo)
-
 
 ## See Also
 
