@@ -114,11 +114,11 @@ SPIDEV external1      SPI6 DEVID2 SP6_CS2  MODE3 2*MHZ 8*MHZ
 # I2C1: PB8/PB9   - GPS1/MAG/PM1
 # I2C2: PF1/PF0   - GPS2/MAG/PM2
 # I2C3: PA8/PH8   - External baro / ext connector
-# I2C4: PF14/PF15 - Internal sensor bus (BMM350, BMP390)
+# I2C4: PF14/PF15 - Internal sensor bus (BMM350, BMP388)
 # ============================================================
 # I2C bus internal/external bus separation
 # Bitmask: bit N = bus N marks bus as internal
-# Bus 3 (I2C4, PF14/PF15) = internal (BMM350, BMP390)
+# Bus 3 (I2C4, PF14/PF15) = internal (BMM350, BMP388)
 # Bus 0 (I2C1, PB8/PB9)   = external (GPS1 MAG)
 # Bus 1 (I2C2, PF1/PF0)   = external (GPS2 MAG)
 define HAL_I2C_INTERNAL_MASK 8
@@ -150,10 +150,10 @@ IMU Invensensev3 SPI:icm42670_sens ROTATION_ROLL_180_YAW_270
 IMU BMI270       SPI:bmi270        ROTATION_PITCH_180
 
 # Barometers
-# FMU baseboard BMP390: I2C2 (idx 1) addr 0x77
-# Sensor board  BMP390: I2C4 (idx 3) addr 0x77
-BARO BMP390 I2C:1:0x77
-BARO BMP390 I2C:3:0x77
+# FMU baseboard BMP388: I2C2 (idx 1) addr 0x77
+# Sensor board  BMP388: I2C4 (idx 3) addr 0x77
+BARO BMP388 I2C:1:0x77
+BARO BMP388 I2C:3:0x77
 
 # compass
 define AP_COMPASS_PROBING_ENABLED 1
