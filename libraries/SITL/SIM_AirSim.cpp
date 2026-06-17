@@ -346,6 +346,11 @@ void AirSim::recv_fdm(const sitl_input& input)
         rangefinder_m[i] = state.rng.rng_distances.data[i];
     }
 
+    // AirSim does not provide battery information. These constants are unlikely
+    // to be correct, but also AirSim is deprecated & low-use.
+    battery_voltage = sitl->batt_voltage;
+    battery_current = 0.0f;
+
 #if 0
 // @LoggerMessage: ASM1
 // @Description: AirSim simulation data

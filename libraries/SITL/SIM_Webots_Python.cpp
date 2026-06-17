@@ -160,6 +160,10 @@ void WebotsPython::update(const struct sitl_input &input)
 {
     send_servos(input);
     recv_fdm(input);
+
+    battery_voltage = sitl->batt_voltage;
+    battery_current = 0.0f;
+
     update_position();
 
     time_advance();

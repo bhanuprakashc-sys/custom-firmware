@@ -471,6 +471,9 @@ void JSBSim::drain_control_socket()
  */
 void JSBSim::update(const struct sitl_input &input)
 {
+    battery_voltage = sitl->batt_voltage;
+    battery_current = 0.0f;
+
     while (!initialised) {
         if (!create_templates() ||
             !start_JSBSim() ||

@@ -124,6 +124,9 @@ void last_letter::recv_fdm(const struct sitl_input &input)
         adjust_frame_time(1.0e6/deltat_us);
     }
     last_timestamp_us = pkt.timestamp_us;
+
+    battery_voltage = sitl->batt_voltage;
+    battery_current = 0.0f;
 }
 
 /*

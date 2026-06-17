@@ -1122,6 +1122,25 @@ bool Aircraft::Clamp::clamped(Aircraft &aircraft, const struct sitl_input &input
     return currently_clamped;
 }
 
+// simple battery consumption model
+//
+// Github issue #10050 is working towards converting all Aircraft into using
+// the internal SITL::Battery by default, so that they will comply with the
+// behavior documented by SIM_BATT_VOLTAGE and SIM_BATT_CAP_AH parameters.
+void Aircraft::update_battery()
+{
+    // lose 0.7V at full throttle (from the user-specified voltage)
+    battery_voltage = sitl->batt_voltage - 0.7f * fabsf(sitl->throttle);
+    // assume 50A at full throttle
+    battery_current = 50.0f * fabsf(sitl->throttle);
+}
+
+// (at the time of writing, at one child overrides this version, so it is made available)
+void Aircraft::update_battery(const struct sitl_input &input)
+{
+    update_battery();
+}
+
 void Aircraft::update_external_payload(const struct sitl_input &input)
 {
     external_payload_mass = 0;

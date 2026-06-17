@@ -687,6 +687,9 @@ void XPlane::update(const struct sitl_input &input)
         send_drefs(input);
     }
 
+    battery_voltage = sitl->batt_voltage;
+    battery_current = 0.0f;
+
     uint32_t now = AP_HAL::millis();
     if (report.last_report_ms == 0) {
         report.last_report_ms = now;
