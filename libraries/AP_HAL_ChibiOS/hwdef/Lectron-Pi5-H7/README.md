@@ -78,8 +78,13 @@ This approach simplifies system integration, reduces cabling complexity, and imp
 
 ## Power Architecture
   - **System input** : 12-26VDC (4-6S Li-Po)
-  - **Power Features** : Reverse Polarity Protection, Combined Regulation Bus, INA238 onboard input voltage sensing
+  - **Power Features** : Reverse Polarity Protection, Combined Regulated Bus, INA238 onboard input voltage sensing
+
+## Loading Firmware
+
+Firmware can uploaded by following the given instructers in [here](https://lectronuser.github.io/Lectron-Doc-Center/md/raspberry/setup/#fmu-firmware-installation). This steps provided and tested by Lectron.
 
 ## See Also
 
 - [Raspberry CM5 Board](https://lectronuser.github.io/Lectron-Doc-Center/md/raspberry/) (Lectron)
+- [Pinout and Details](https://lectronuser.github.io/Lectron-Doc-Center/md/raspberry/pinout/)

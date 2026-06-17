@@ -2,34 +2,7 @@
 
 ![Lectron V6X Flight Controller](lectron_jetson_autopilot.png)
 
-The Lectron is a flight controller produced by [Lectron](https://lectrontech.com/).
-
-The [Lectron V6X](https://lectronuser.github.io/Lectron-Doc-Center/md/jetson/) is designed as an integrated flight control and computing platform for autonomous systems and advanced embedded applications. The hardware architecture consolidates real-time flight control and high-level computing into a single unified board.
-
-This approach simplifies system integration, reduces cabling complexity, and improves overall system reliability.
-
-## Features
-
-- Processor
-  - STM32H753 480Mhz,
-  - 2MB  flash memory
-  - 32-bit processor
-- Sensors
-  - Dual ICM42670P IMU
-  - Bosch BMI270 IMU
-  - Dual Bosch BMP390 Barometers
-  - Bosch BMM350 Magnetometer
-- Power
-  - **Input Voltage:** 12V – 25V (3S-6S LiPo)
-
-## See Also
-
-- [Lectron V6X](https://lectronuser.github.io/Lectron-Doc-Center/md/jetson/) (Lectron)
-# Lectron V6X Flight Controller
-
-![Lectron V6X Flight Controller](lectron_jetson_autopilot.png)
-
-The Lectron is a flight controller produced by [Lectron](https://lectrontech.com/).
+The Lectron V6X is a flight controller produced by [Lectron](https://lectrontech.com/).
 
 The [Lectron V6X](https://lectronuser.github.io/Lectron-Doc-Center/md/jetson/) is designed as an integrated flight control and computing platform for autonomous systems and advanced embedded applications. The hardware architecture consolidates real-time flight control and high-level computing into a single unified board.
 
@@ -71,9 +44,9 @@ This approach simplifies system integration, reduces cabling complexity, and imp
   - DSM Input Supported
   
 - Power Requirement
-  - **Input Voltage:** 4.8-5.6VDC Input with 3A Rated(Max)
+  - **Input Voltage:** 4.8-5.6VDC Input
 
-## Other Supported Interferance
+- Other Supported Interferance
   - Micro SD
   - 8 x PWM(Dshot Capable) FMU(AUX) Outputs
   - 2 x CAN 
@@ -81,7 +54,7 @@ This approach simplifies system integration, reduces cabling complexity, and imp
   
 # Fully Supported Frame With Lectron Jetson Autopilot
 
-Lectron Jetson Autopilot designed and manufactured by [Lectron]((https://lectrontech.com/))
+Lectron Jetson Autopilot designed and manufactured by [Lectron](https://lectrontech.com/)
 
 The [Lectron Jetson Autopilot](https://lectronuser.github.io/Lectron-Doc-Center/md/jetson/) is designed as an integration for Pixhawk V6X based flight controller and Jetson series computing platform. The Lectron Jetson Autopilot Supports both modules and their external connections.
 
@@ -122,17 +95,21 @@ The [Lectron Jetson Autopilot](https://lectronuser.github.io/Lectron-Doc-Center/
 #### Power Architecture
 
   - **System input** : 12-26VDC (4-6S Li-Po)
-  - **Power Features** : Reverse Polarity Protection, Seperated Regulation Buses
-  - **FMU Power Regulation** : Seperated 5V-3A Power Bus with INA238 onboard voltage sensing
+  - **Power Features** : Reverse Polarity Protection, Seperated Regulation Buses, INA238 onboard voltage sensing
+  - **FMU Power Regulation** : Seperated 5V-3A Power Bus
   - **Companion Power Regulation** : Seperated 5V-5A Power bus with high capacitance Tantal Capacitors
 
 #### Ethernet Architecture
 
-Lectron Jetson Autopilot includes onboard ethernet switch structer. Both FMU and Companion computer defaultly connected.
-  - **Ethernet Switch IC** : KSZ8795, 4x PHY with 100-Mbps Connection(System does not includes inbuild pulse transformer)
-  - **External Connectivity** : 2x 4-Pin JST-GH Connector each supports 100-Mbps connection to both FMU and Companion Computer.
+- Lectron Jetson Autopilot includes onboard ethernet switch structer. Both FMU and Companion computer defaultly connected.
+- **Ethernet Switch IC** : KSZ8795, 4x PHY with 100-Mbps Connection(System does not includes inbuild pulse transformer)
+- **External Connectivity** : 2x 4-Pin JST-GH Connector each supports 100-Mbps connection to both FMU and Companion Computer.
 
+## Loading Firmware
+
+Firmware can uploaded by following the given instructers in [here](https://lectronuser.github.io/Lectron-Doc-Center/md/jetson/setup/#fmu-firmware-installation). This steps provided and tested by Lectron.
 
 ## See Also
 
-- [Lectron V6X](https://lectronuser.github.io/Lectron-Doc-Center/md/jetson/) (Lectron)
+- [Lectron Jetson Autopilot](https://lectronuser.github.io/Lectron-Doc-Center/md/jetson/) (Lectron)
+- [Pinout and Details](https://lectronuser.github.io/Lectron-Doc-Center/md/jetson/pinout/)
