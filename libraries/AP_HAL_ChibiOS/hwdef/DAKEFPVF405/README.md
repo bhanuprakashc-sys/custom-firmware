@@ -33,7 +33,7 @@ The UARTs are marked Rn and Tn in the above pinouts. The Rn pin is the
 receive pin for UARTn. The Tn pin is the transmit pin for UARTn.
 
 - SERIAL0 -> USB
-- SERIAL1 -> UART1 (GPS) DMA capable
+- SERIAL1 -> UART1 (GPS) RX DMA capable
 - SERIAL2 -> UART2 (RCin) RX DMA capable
 - SERIAL3 -> UART3 (ESC Telemetry) DMA capable
 - SERIAL4 -> UART4 (DisplayPort) TX DMA capable
@@ -70,7 +70,7 @@ The PWM is in 4 groups:
 
 Channels within the same group need to use the same output rate. If
 any channel in a group uses DShot then all channels in the group need
-to use DShot.
+to use DShot. Bi-Directional DShot is supported for M1-M4 and M6.
 
 ## Battery Monitoring
 
