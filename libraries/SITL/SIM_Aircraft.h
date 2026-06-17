@@ -179,6 +179,7 @@ public:
 #endif
     float get_battery_voltage() const { return battery_voltage; }
     float get_battery_temperature_degC() const { return battery.get_temperature_degC(); }
+    float get_battery_current() const { return battery_current; }
 
     float ambient_outside_temperature_degC() const;
     float ambient_outside_pressure_Pascal() const;
